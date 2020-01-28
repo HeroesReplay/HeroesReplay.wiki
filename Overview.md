@@ -56,6 +56,7 @@ It was decided that using the controls at the bottom left was not ideal because 
 
 A portion of a rendered frame is passed onto the OCR engine which returns the Timer.  
 This timer is used to track the state of the game up until the end.  
+A combination of the `WELCOME TO`, `MAP NAME`, and `HEROES` on the map loading screen is used to determine the start.
 The the MVP/Award screen is used to determine the end state of the game.  
 
 
