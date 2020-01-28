@@ -1,5 +1,26 @@
 The process will overwrite Variables.txt with specific settings optimized for streaming from a desktop.
 
+```c#
+values["observerinterface"] = "AhliObs 0.66.StormInterface";
+values["replayinterface"] = "AhliObs 0.66.StormInterface";
+values["displayreplaytime"] = "false";
+values["camerafollow"] = "false";
+values["camerasmartpan"] = "false";
+values["soundglobal"] = "true";
+values["sound"] = "true";
+values["soundui"] = "false";
+values["MusicHeard"] = "1";
+values["width"] = "1920";
+values["height"] = "1080";
+values["windowx"] = "55";
+values["windowy"] = "55";
+values["windowstate"] = "1";
+values["cursorconfinemode"] = "2";
+values["mousescrollenabled"] = "false";
+values["mousewheelzoomenabled"] = "false";
+
+```
+
 The process will notify the operating system that it should not sleep or turn off the display.
 The process will write some information to a text file about the current replay.
 The process will kill the game after every game has ended.
