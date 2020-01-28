@@ -75,4 +75,16 @@ The cache folder is located by using the following powershell command:
 
 The CLI provides 3 different main commands, all with different options.
 
+## Replay Providers
+
+* HotsAPI Provider
+* Directory Provider
+* File Provider
+
+## Validation 
+
+The CLI will attempt to use the default installation location of Battlenet. You can provide a custom path if needed.  
+The CLI will validate that it is running under administrator privileges otherwise it cannot function properly.  
+The CLI will require values for the `AWS_ACCESS_KEY` and `AWS_SECRET_KEY` if the `HotsAPI Provider` is used.
+
 ![](https://github.com/HeroesReplay/HeroesReplay/raw/master/docs/terminal-one.png)
