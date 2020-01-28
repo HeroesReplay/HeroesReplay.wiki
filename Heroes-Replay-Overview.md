@@ -1,4 +1,4 @@
-The process will overwrite Variables.txt with specific settings optimized for streaming from a desktop.
+The process will overwrite `Variables.txt` with specific settings optimized for streaming from a desktop.
 
 ```c#
 values["observerinterface"] = "AhliObs 0.66.StormInterface";
