@@ -42,7 +42,8 @@ The reason that the process is killed and re-launched via battlenet is because l
 # OCR usage
 
 The OCR is using the Windows Media OCR which is a native built in OCR Engine in Windows 10.  
-The Process uses the OCR for the Game Timer displayed at the top center of the game.
+The process uses the OCR for the Game Timer displayed at the top center of the game.  
+The process uses the OCR to help automate the Battlenet client.
 
 The OCR has been tricky to implement. Originally the OCR was using the timer from the controls.  
 It was decided that using the controls at the bottom left was not ideal because it was unnecessary clutter.  
