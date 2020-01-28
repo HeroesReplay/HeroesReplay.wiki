@@ -1,7 +1,7 @@
 # Variables.txt
 
 The process will overwrite `Variables.txt` with specific settings optimized for streaming from a desktop.  
-The `.StormInterface` created by [Ahli](https://sites.google.com/site/ahlismods/) is used which providers a much better observer/spectator experience.
+A backup of the original `Variables.txt` will be created in the same directory if it does not exist as `Variables.txt.bak`
 
 ```c#
 values["observerinterface"] = "AhliObs 0.66.StormInterface";
@@ -22,6 +22,12 @@ values["cursorconfinemode"] = "2";
 values["mousescrollenabled"] = "false";
 values["mousewheelzoomenabled"] = "false";
 ```
+# StormInterface
+
+The `.StormInterface` created by [Ahli](https://sites.google.com/site/ahlismods/) is used which providers a much better observer/spectator experience.  
+His work is [open source on github](https://github.com/Ahli/Galaxy-Observer-UI).
+
+It provides detailed panels and a less bulky interface.
 
 # Native Windows Calls
 
@@ -60,8 +66,10 @@ HotsAPI uses S3 to store replay files. To download these replay files, you must 
 The cost is `$0.09/GB`.  
 A replay file can be in the range of `0.4Mb` to `1.5Mb`, so you can get roughly `600 - 1000` replays per `$0.09`.  
 
+When using the Hots API replay provider, it downloads replay files to a local cache folder. This means if it comes across the same replay file again (i.e you forced a previous replay id as a starting point) it will use the cache and not pay for the download from S3. 
 
-When using the Hots API replay provider, it downloads replay files to your local cache folder. This means if it comes across the same replay file again (because you forced a previous replay as a starting point) it will use the cache and not pay for the download from S3. 
+The file format is `[REPLAY_ID][UNDER_SCORE][FILE_NAME_GUID].StormReplay`
+
 
 The process does not delete any entries in the cache folder for the time being.  
 
