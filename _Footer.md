@@ -1,0 +1,1 @@
+[Heroes of the Storm](https://heroesofthestorm.com/) is a property of [Blizzard Entertainment](https://www.blizzard.com/en-gb/)
