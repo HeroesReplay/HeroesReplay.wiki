@@ -45,20 +45,44 @@ Native windows functions from `user32.dll`, `gdi32.dll` and `kernel32.dll` are u
 
 The reason that the process is killed and re-launched via battlenet is because launching replays consecutively after each has ended causes the client to log out and it's simpler to stop the game, launch the game and select the replay.
 
-# OCR usage
+# OCR and Screen capture
 
 The OCR is using the Windows Media OCR which is a native built in OCR Engine in Windows 10.  
 The process uses the OCR for the Game Timer displayed at the top center of the game.  
-The process uses the OCR to help automate the Battlenet client.
+The process uses the OCR to help automate the Battlenet client.  
 
 The OCR has been tricky to implement. Originally the OCR was using the timer from the controls.  
 It was decided that using the controls at the bottom left was not ideal because it was unnecessary clutter.  
 
 A portion of a rendered frame is passed onto the OCR engine which returns the Timer.  
 This timer is used to track the state of the game up until the end.  
+
 A combination of the `WELCOME TO`, `MAP NAME`, and `HEROES` on the map loading screen is used to determine the start.
 The the MVP/Award screen is used to determine the end state of the game.  
 
+Screen capture is not using a hook like how Streaming Software hooks to a process. These require more complicated and sophisticated methods to acquire frames for minimal latency.  
+
+This process uses two main ways to get a capture for OCR usage.
+
+## Native Methods
+
+### PrintWindow
+
+If the process is rendered by the CPU, i.e the Battlenet Launcher.
+
+### Bitblt
+
+If the process is rendered by the GPU, i.e the Game client.  
+
+This is not as simple as the `PrintWindow` call, as it requires to control some unmanaged resources, which are at the Operating System level, not the .NET Core Runtime. This is `DeviceContext` and `CompatibleDeviceContext`.
+
+- These must be created once the game process has started.
+- These must be deleted and or released properly once the game process has terminated.
+- Each time the game is closed and re-launched, it is important to ensure the unmanaged resources are handled properly.
+
+Not doing so can cause problems for other processes attempting to use a `DeviceContext` and can result in the process failing to successfully retrieve the `DeviceContext` from the Operating System and cause problems when consecutive games are launched for each replay file.
+
+Documentation about `Device Context Functions` can be found on the [Win32 GDI Device Contexts Documentation](https://docs.microsoft.com/en-us/windows/win32/gdi/device-context-functions)
 
 # HotsAPI
 
