@@ -33,7 +33,6 @@ It provides detailed panels and a less bulky interface.
 
 Native windows functions from `user32.dll`, `gdi32.dll` and `kernel32.dll` are used for the following reasons:
 
-* Keep the system from going to sleep or turning off the monitor
 * Sending input to the Game Window (HotKeys)
 * Copying image data from the Game Window for State detection (Start, Running, Paused, End)
 
@@ -64,25 +63,15 @@ Screen capture is not using a hook like how Streaming Software hooks to a proces
 
 This process uses two main ways to get a capture for OCR usage.
 
-## Native Methods
+## CaptureFromScreen
 
-### PrintWindow
+This will capture the entire screen.
 
-If the process is rendered by the CPU, i.e the Battlenet Launcher.
+## Bitblt
 
-### Bitblt
-
-If the process is rendered by the GPU, i.e the Game client.  
-
-This is not as simple as the `PrintWindow` call, as it requires to control some unmanaged resources, which are at the Operating System level, not the .NET Core Runtime. This is `DeviceContext` and `CompatibleDeviceContext`.
-
-- These must be created once the game process has started.
-- These must be deleted and or released properly once the game process has terminated.
-- Each time the game is closed and re-launched, it is important to ensure the unmanaged resources are handled properly.
-
-Not doing so can cause problems for other processes attempting to use a `DeviceContext` and can result in the process failing to successfully retrieve the `DeviceContext` from the Operating System and cause problems when consecutive games are launched for each replay file.
-
-Documentation about `Device Context Functions` can be found on the [Win32 GDI Device Contexts Documentation](https://docs.microsoft.com/en-us/windows/win32/gdi/device-context-functions)
+This is a low level method supported by many devices, this allows other screens to be on top without causing a problem.  
+This is the prefered approach to capturing the game. 
+This should also be more efficient than `CaptureFromScreen`.
 
 # HotsAPI
 
@@ -94,7 +83,6 @@ A replay file can be in the range of `0.4Mb` to `1.5Mb`, so you can get roughly 
 When using the Hots API replay provider, it downloads replay files to a local cache folder. This means if it comes across the same replay file again (i.e you forced a previous replay id as a starting point) it will use the cache and not pay for the download from S3. 
 
 The file format is `[REPLAY_ID][UNDER_SCORE][FILE_NAME_GUID].StormReplay`
-
 
 The process does not delete any entries in the cache folder for the time being.  
 
