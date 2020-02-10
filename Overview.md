@@ -1,7 +1,11 @@
 # Variables.txt
 
-The process will overwrite `Variables.txt` with specific settings optimized for streaming from a desktop.  
+The process will overwrite `Variables.txt` with specific StormInterface settings.
+It's important to customize the settings best suited for the stream prior to using `heroesreplay.exe`.
+
 A backup of the original `Variables.txt` will be created in the same directory if it does not exist as `Variables.txt.bak`
+
+The following variables can be of interest to change, such as windowed or full screen windowed, and cursor confined mode being turned off to stop any unintended scroll to occur.
 
 ```c#
 values["observerinterface"] = "AhliObs 0.66.StormInterface";
@@ -27,7 +31,7 @@ values["mousewheelzoomenabled"] = "false";
 The `.StormInterface` created by [Ahli](https://sites.google.com/site/ahlismods/) is used which providers a much better observer/spectator experience.  
 His work is [open source on github](https://github.com/Ahli/Galaxy-Observer-UI).
 
-It provides detailed panels and a less bulky interface.
+It provides detailed panels and a less bulky interface than the standard observer interface. Notable differences are the lack of talents visible other than the Heroic talents and mana and health is also visible at the top.
 
 # Native Windows Calls
 
@@ -38,20 +42,16 @@ Native windows functions from `user32.dll`, `gdi32.dll` and `kernel32.dll` are u
 
 # Running the process
 
-* The process will automate battlenet to launch the game.
+* The process will automate launching the game via `heroesswitcher_x64.exe`
 * The process will write some information to a text file about the current replay.
 * The process will kill the game after every game has ended.
 
-The reason that the process is killed and re-launched via battlenet is because launching replays consecutively after each has ended causes the client to log out and it's simpler to stop the game, launch the game and select the replay.
+The reason that the process is killed and re-launched is because launching replays is much simpler than having to exit the current replay, go back to a menu in the existing game client, launch a new replay file, and there is strange behaviour which logs you out of the game session with battlenet, so its much simpler to just kill the process and re-launch per replay.
 
 # OCR and Screen capture
 
 The OCR is using the Windows Media OCR which is a native built in OCR Engine in Windows 10.  
 The process uses the OCR for the Game Timer displayed at the top center of the game.  
-The process uses the OCR to help automate the Battlenet client.  
-
-The OCR has been tricky to implement. Originally the OCR was using the timer from the controls.  
-It was decided that using the controls at the bottom left was not ideal because it was unnecessary clutter.  
 
 A portion of a rendered frame is passed onto the OCR engine which returns the Timer.  
 This timer is used to track the state of the game up until the end.  
@@ -104,7 +104,8 @@ The CLI provides 3 different main commands, all with different options.
 
 ## Validation 
 
-The default installation location of Battlenet is used unless a custom path is provided.  
+The path to battlnet is not required, because the software uses the default application that is registered to handle `.StormReplay` files. The game is launched via Windows explorer under the hood.
+
 The process must run with administrator privileges otherwise it cannot function properly.   
 The `AWS_ACCESS_KEY` and `AWS_SECRET_KEY` is required if the `HotsAPI Provider` is used.  
 
