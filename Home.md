@@ -1,11 +1,3 @@
-# [Overview](https://github.com/HeroesReplay/HeroesReplay/wiki/Overview)
+Welcome to the HeroesReplay Wiki. This wiki is used to document the procedures and research of developing the HeroesReplay automated spectator.
 
-Gives a breakdown of the behaviour and how it works.
-
-# [Behaviour](https://github.com/HeroesReplay/HeroesReplay/wiki/Behaviour)
-
-A description of specific behaviour to manage or implement into the spectator.
-
-# [OBS](https://github.com/HeroesReplay/HeroesReplay/wiki/OBS)
-
-An explanation of how OBS is controlled via HeroesReplay.
+If what you're looking for cant be found here, please join us on [Discord](https://discord.gg/6HBzqbB).
