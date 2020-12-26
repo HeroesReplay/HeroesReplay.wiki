@@ -26,12 +26,7 @@ values["cursorconfinemode"] = "2";
 values["mousescrollenabled"] = "false";
 values["mousewheelzoomenabled"] = "false";
 ```
-# StormInterface
 
-The `.StormInterface` created by [Ahli](https://sites.google.com/site/ahlismods/) is used which providers a much better observer/spectator experience.  
-His work is [open source on github](https://github.com/Ahli/Galaxy-Observer-UI).
-
-It provides detailed panels and a less bulky interface than the standard observer interface. Notable differences are the lack of talents visible other than the Heroic talents and mana and health is also visible at the top.
 
 # Native Windows Calls
 
