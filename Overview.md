@@ -73,24 +73,16 @@ This is a low level method supported by many devices, this allows other screens 
 This is the prefered approach to capturing the game. 
 This should also be more efficient than `CaptureFromScreen`.
 
-# HotsAPI
+# HotsAPI and Heroes Profile
 
-HotsAPI uses S3 to store replay files. To download these replay files, you must have an AWS account so that it can be charged for the downloads.
+HotsAPI/HeroesProfile uses S3 to store replay files. To download these replay files, you must have an AWS account so that it can be charged for the downloads. The AWS Account uses an IAM User AwsAccessKey and AwsSecretKey which is used by HeroesReplay to automate downloading the files from S3 and loading via the Heroes of the Storm `HeroesSwitcher_x64.exe` process.
 
 The cost is `$0.09/GB`.  
 A replay file can be in the range of `0.4Mb` to `1.5Mb`, so you can get roughly `600 - 1000` replays per `$0.09`.  
 
-When using the Hots API replay provider, it downloads replay files to a local cache folder. This means if it comes across the same replay file again (i.e you forced a previous replay id as a starting point) it will use the cache and not pay for the download from S3. 
+When using the Hots API replay provider, it downloads replay files to a local folder. This means if it comes across the same replay file again (i.e you forced a previous replay id as a starting point) it will use the cache and not pay for the download from S3. 
 
 The file format is `[REPLAY_ID][UNDER_SCORE][FILE_NAME_GUID].StormReplay`
-
-The process does not delete any entries in the cache folder for the time being.  
-
-The cache folder is located by using the following powershell command:
-
-```powershell
-[System.IO.Path]::Combine($env:LOCALAPPDATA, "Temp", "HeroesReplay")
-```
 
 # CLI usage
 
