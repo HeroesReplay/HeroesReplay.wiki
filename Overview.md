@@ -35,14 +35,8 @@ The CLI provides 3 different main commands, all with different options.
 ## Replay Providers
 
 * HotsAPI Provider
+* HeroesProfile Provider
 * Directory Provider
 * File Provider
 
-## Validation 
 
-The path to battlnet is not required, because the software uses the default application that is registered to handle `.StormReplay` files. The game is launched via Windows explorer under the hood.
-
-The process must run with administrator privileges otherwise it cannot function properly.   
-The `AWS_ACCESS_KEY` and `AWS_SECRET_KEY` is required if the `HotsAPI Provider` is used.  
-
-![](https://github.com/HeroesReplay/HeroesReplay/raw/master/docs/terminal-one.png)
