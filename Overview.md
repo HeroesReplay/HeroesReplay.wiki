@@ -28,46 +28,6 @@ values["mousewheelzoomenabled"] = "false";
 ```
 
 
-# Native Windows Calls
-
-Native windows functions from `user32.dll`, `gdi32.dll` and `kernel32.dll` are used for the following reasons:
-
-* Sending input to the Game Window (HotKeys)
-* Copying image data from the Game Window for State detection (Start, Running, Paused, End)
-
-# Running the process
-
-* The process will automate launching the game via `heroesswitcher_x64.exe`
-* The process will write some information to a text file about the current replay.
-* The process will kill the game after every game has ended.
-
-The reason that the process is killed and re-launched is because launching replays is much simpler than having to exit the current replay, go back to a menu in the existing game client, launch a new replay file, and there is strange behaviour which logs you out of the game session with battlenet, so its much simpler to just kill the process and re-launch per replay.
-
-# OCR and Screen capture
-
-The OCR is using the Windows Media OCR which is a native built in OCR Engine in Windows 10.  
-The process uses the OCR for the Game Timer displayed at the top center of the game.  
-
-A portion of a rendered frame is passed onto the OCR engine which returns the Timer.  
-This timer is used to track the state of the game up until the end.  
-
-A combination of the `WELCOME TO`, `MAP NAME`, and `HEROES` on the map loading screen is used to determine the start.
-The the MVP/Award screen is used to determine the end state of the game.  
-
-Screen capture is not using a hook like how Streaming Software hooks to a process. These require more complicated and sophisticated methods to acquire frames for minimal latency.  
-
-This process uses two main ways to get a capture for OCR usage.
-
-## CaptureFromScreen
-
-This will capture the entire screen.
-
-## Bitblt
-
-This is a low level method supported by many devices, this allows other screens to be on top without causing a problem.  
-This is the prefered approach to capturing the game. 
-This should also be more efficient than `CaptureFromScreen`.
-
 # CLI usage
 
 The CLI provides 3 different main commands, all with different options.
