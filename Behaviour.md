@@ -1,5 +1,13 @@
 This page covers the expected behaviour for the spectator.
 
+### Calculators
+
+There are several calculators in the engine which are used to determine various things such as near camps, proximity to enemy heroes, heroes that kill or die etc. These calculators are loaded and and used to analyze the outcome of a replay file. Once the calculators have processed and returned who they think should be focused for each second, a second overall process occurs in which it ensures kills and deaths take priority and overwrite other calculators suggested focused heroes for those seconds.
+
+### Should not constantly switch focus hero.
+
+It seems a bit jarring when the spectator was continuously swapping between different heroes, not really feeling like a spectator at all. In situations like deaths or kills, there is a build up focus period of time so that there is context given to the viewers and they can see what will happen before its too late.
+
 ### Should not focus heroes in base. 
 
 This should be managed by calculating the distance from the ally core, if they're 'close' to the core, then prioritise focusing other heroes on the field, maybe heroes who are in close proximity to other enemy heroes.
@@ -9,13 +17,7 @@ This was removed because only pings from 1 team are in a replay file. The replay
 
 ### Abathur kills will focus on the enemy player who died.
 
-So there is some unique logic to ensure that only the enemy hero is focused in this situation because if they died to his mines, but we focused on Abathur in base, well that would kinda suck and not show what happened.
-
-### Ranged heroes who kill will not be focused but their enemy will.
-
-There are too many scenarios to think about otherwise?
-
-Actually this needs to change and we certainly can focus on the ranged hero, provided they are within a reasonable range to the player they killed. We just need to make sure that certain abilities they execute which kill the enemy isn't things like Fenix beam ult or Hanzos arrow/dragon across the map. If the two heroes are within a close proximity to each other 'at death time', then we can focus on the ranged hero.
+It's a bit strange if the spectator selects Abathur if he kills someone in mines in the battlefield, there is spectator logic that checks the distance between the killer hero and died hero and if its greater than a pre-defined distance, it should focus on the hero who dies. This is also the same for ranged heroes such as a Hanzo dragon or Fexix ultimate ability which can be across the map.
 
 ### Deathwing Focus
 
